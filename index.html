@@ -18,8 +18,11 @@
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.25rem/1.5 'Newsreader', Georgia, serif; }
-    main { max-width: 38rem; margin: 0 auto; padding: clamp(3rem, 14vh, 8rem) 1.5rem 4rem; }
-    h1 { font-size: clamp(2.5rem, 10vw, 4rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1; margin: 0 0 1.25rem; }
+    main { max-width: 61rem; margin: 0 auto; padding: clamp(3rem, 14vh, 8rem) 1.5rem 4rem; }
+    header { display: flex; align-items: center; justify-content: space-between; gap: clamp(1.5rem, 5vw, 4rem); }
+    header img { flex: none; width: clamp(11rem, 32vw, 20rem); height: auto; }
+    @media (max-width: 640px) { header { flex-direction: column-reverse; align-items: flex-start; gap: 1.5rem; } header img { width: 15rem; } }
+    h1 { font-size: clamp(2.5rem, 8vw, 4rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1; margin: 0 0 1.25rem; }
     p { margin: 0; }
     a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
     a:hover { color: var(--accent); }
@@ -29,42 +32,117 @@
     section { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
     h2 { font: 600 1rem 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
     h3 { font-size: 1.6rem; font-weight: 500; line-height: 1.2; margin: 0 0 0.4rem; }
-    section p { color: var(--soft); }
+    section p { max-width: 44rem; color: var(--soft); }
     section p + h3 { margin-top: 2rem; }
-    .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
-    .photos a, .photos img { display: block; width: 100%; height: auto; }
-    @media (max-width: 480px) { .photos { grid-template-columns: repeat(2, 1fr); } .photos li:first-child { grid-column: 1 / -1; } }
+    body { overflow-x: clip; }
+    .photo { display: block; text-decoration: none; cursor: zoom-in; }
+    .photo img { display: block; width: 100%; height: auto; }
+    .viewer { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #14110e; color: #f5efe2; overflow: hidden; }
+    .viewer[open] { display: grid; grid-template-rows: 1fr auto; }
+    .viewer .big { min-height: 0; display: grid; place-items: center; padding: 1rem 1rem 0; cursor: zoom-out; }
+    .viewer .big img { max-width: 100%; max-height: calc(100dvh - 5.5rem); object-fit: contain; }
+    .viewer .under { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.6rem 1.2rem 1rem; font: 600 1rem 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+    .viewer button { min-width: 3rem; min-height: 2.75rem; padding: 0 0.8rem; background: none; border: 0; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; }
+    .viewer button:hover { color: #5cc0c4; }
+    .viewer .cap { flex: 1; text-align: center; }
+    .photos { width: min(70rem, 100vw - 3rem); margin-left: 50%; transform: translateX(-50%); display: grid; gap: 0.6rem; }
+    .row { display: flex; gap: 0.6rem; }
+    .row .photo { flex: var(--r) 1 0; min-width: 0; }
+    .row.n1 img { max-height: 70vh; object-fit: cover; }
+    @media (max-width: 600px) { .row { flex-wrap: wrap; } .row.n3 .photo:first-child, .row.n4 .photo:first-child { flex-basis: 100%; } .row.n4 .photo { flex-basis: 25%; } }
   </style>
 </head>
 <body>
   <main>
-    <h1>Olli Mulchandani</h1>
-    <p>Software engineer at Salesforce in San Francisco. UVA CS '26, currently pursuing Georgia Tech's online MS in CS</p>
-    <ul class="links">
-      <li><a href="https://www.linkedin.com/in/oliver-mulchandani">LinkedIn</a></li>
-      <li><a href="mailto:oliver@mulchandani.com">oliver@mulchandani.com</a></li>
-    </ul>
+    <header>
+      <div>
+        <h1>Olli Mulchandani</h1>
+        <p>Software engineer at Salesforce in San Francisco. UVA CS '26, currently pursuing Georgia Tech's online MS in CS</p>
+        <ul class="links">
+          <li><a href="https://www.linkedin.com/in/oliver-mulchandani">LinkedIn</a></li>
+          <li><a href="mailto:oliver@mulchandani.com">oliver@mulchandani.com</a></li>
+        </ul>
+      </div>
+      <img src="/olli.jpg" alt="Olli Mulchandani" width="724" height="1086">
+    </header>
     <section aria-labelledby="projects">
       <h2 id="projects">Projects</h2>
       <h3><a href="/voyage/">Semester at Sea</a></h3>
-      <p>A digital scrapbook you can page through, following my fall 2025 voyage from Amsterdam to Bangkok: 11 countries and 63 days at sea aboard the MV World Odyssey.</p>
+      <p>A digital scrapbook following my fall 2025 voyage from the Netherlands to Thailand, spanning 11 countries over more than 100 days living aboard the MV World Odyssey.</p>
       <h3><a href="https://mucci.live">Mucci.live: AI setup for a small business</a></h3>
-      <p>My brother runs a wedding DJ and AV business, and I'm setting him up with AI tools. He can record ideas by voice between gigs, and he has an assistant that works with his email and calendar. Next I'm connecting his booking system to Claude.</p>
+      <p>My brother runs a wedding DJ and AV business, and I'm setting him up with AI tools. He can record ideas by voice between gigs, and he has an assistant that works with his email and calendar.</p>
     </section>
     <section aria-labelledby="photography">
       <h2 id="photography">Photography</h2>
-      <ul class="photos">
-        <li><a href="/photos/golden-gate-clear.jpg"><img src="/photos/golden-gate-clear-small.jpg" alt="Golden Gate Bridge and the Palace of Fine Arts on a clear day" width="720" height="480" loading="lazy"></a></li>
-        <li><a href="/photos/golden-gate-fog.jpg"><img src="/photos/golden-gate-fog-small.jpg" alt="Golden Gate Bridge rising out of low fog" width="720" height="480" loading="lazy"></a></li>
-        <li><a href="/photos/sunset-at-sea.jpg"><img src="/photos/sunset-at-sea-small.jpg" alt="Sunset over the sea with hills on the horizon" width="720" height="480" loading="lazy"></a></li>
-        <li><a href="/photos/dunes.jpg"><img src="/photos/dunes-small.jpg" alt="Desert dunes in Morocco" width="720" height="480" loading="lazy"></a></li>
-        <li><a href="/photos/camels.jpg"><img src="/photos/camels-small.jpg" alt="Camel train in silhouette at dusk, Morocco" width="720" height="480" loading="lazy"></a></li>
-        <li><a href="/photos/sunrise-from-ship.jpg"><img src="/photos/sunrise-from-ship-small.jpg" alt="Sunrise over a calm sea, seen from the ship" width="720" height="480" loading="lazy"></a></li>
-        <li><a href="/photos/alpine-lake.jpg"><img src="/photos/alpine-lake-small.jpg" alt="Lake below snow-capped mountains" width="720" height="480" loading="lazy"></a></li>
-        <li><a href="/photos/rock-pillars.jpg"><img src="/photos/rock-pillars-small.jpg" alt="Stone pillars rising out of misty forest" width="720" height="480" loading="lazy"></a></li>
-        <li><a href="/photos/bison.jpg"><img src="/photos/bison-small.jpg" alt="A lone bison on open grassland" width="720" height="480" loading="lazy"></a></li>
-      </ul>
+      <div class="photos">
+        <div class="row n2">
+          <a class="photo" href="/photos/foggy-fire-escape.jpg" data-cap="foggy fire escape" style="--r:1.503"><img src="/photos/foggy-fire-escape.jpg" srcset="/photos/foggy-fire-escape-small.jpg 900w, /photos/foggy-fire-escape.jpg 1800w" sizes="(max-width: 600px) 100vw, 50vw" alt="Golden Gate Bridge rising out of low fog" width="1800" height="1198" loading="lazy"></a>
+          <a class="photo" href="/photos/fire-escape.jpg" data-cap="fire escape" style="--r:1.503"><img src="/photos/fire-escape.jpg" srcset="/photos/fire-escape-small.jpg 900w, /photos/fire-escape.jpg 1800w" sizes="(max-width: 600px) 100vw, 50vw" alt="Golden Gate Bridge and the Palace of Fine Arts on a clear day" width="1800" height="1198" loading="lazy"></a>
+        </div>
+        <div class="row n3">
+          <a class="photo" href="/photos/badlands.jpg" data-cap="badlands" style="--r:1.503"><img src="/photos/badlands.jpg" srcset="/photos/badlands-small.jpg 900w, /photos/badlands.jpg 1800w" sizes="(max-width: 600px) 100vw, 33vw" alt="A lone bison on open grassland" width="1800" height="1198" loading="lazy"></a>
+          <a class="photo" href="/photos/sunset-at-sea.jpg" data-cap="sunset at sea" style="--r:1.333"><img src="/photos/sunset-at-sea.jpg" srcset="/photos/sunset-at-sea-small.jpg 900w, /photos/sunset-at-sea.jpg 1800w" sizes="(max-width: 600px) 100vw, 33vw" alt="Sunset over the sea with hills on the horizon" width="1800" height="1350" loading="lazy"></a>
+          <a class="photo" href="/photos/sahara-desert.jpg" data-cap="sahara desert" style="--r:1.779"><img src="/photos/sahara-desert.jpg" srcset="/photos/sahara-desert-small.jpg 900w, /photos/sahara-desert.jpg 1800w" sizes="(max-width: 600px) 100vw, 33vw" alt="Desert dunes in Morocco" width="1800" height="1012" loading="lazy"></a>
+        </div>
+        <div class="row n2">
+          <a class="photo" href="/photos/camel-sunset.jpg" data-cap="camel sunset" style="--r:1.333"><img src="/photos/camel-sunset.jpg" srcset="/photos/camel-sunset-small.jpg 900w, /photos/camel-sunset.jpg 1800w" sizes="(max-width: 600px) 100vw, 50vw" alt="Camel train in silhouette at dusk, Morocco" width="1800" height="1350" loading="lazy"></a>
+          <a class="photo" href="/photos/sunset-at-sea-2.jpg" data-cap="sunset at sea 2" style="--r:1.333"><img src="/photos/sunset-at-sea-2.jpg" srcset="/photos/sunset-at-sea-2-small.jpg 900w, /photos/sunset-at-sea-2.jpg 1800w" sizes="(max-width: 600px) 100vw, 50vw" alt="Sunset over a calm sea, seen from the ship" width="1800" height="1350" loading="lazy"></a>
+        </div>
+        <div class="row n3">
+          <a class="photo" href="/photos/switzerland-hike.jpg" data-cap="switzerland hike" style="--r:1.503"><img src="/photos/switzerland-hike.jpg" srcset="/photos/switzerland-hike-small.jpg 900w, /photos/switzerland-hike.jpg 1800w" sizes="(max-width: 600px) 100vw, 33vw" alt="Lake below snow-capped mountains" width="1800" height="1198" loading="lazy"></a>
+          <a class="photo" href="/photos/zhangjiajie.jpg" data-cap="zhangjiajie" style="--r:1.500"><img src="/photos/zhangjiajie.jpg" srcset="/photos/zhangjiajie-small.jpg 900w, /photos/zhangjiajie.jpg 1800w" sizes="(max-width: 600px) 100vw, 33vw" alt="Stone pillars rising out of misty forest" width="1800" height="1200" loading="lazy"></a>
+          <a class="photo" href="/photos/south-africa-safari.jpg" data-cap="south africa safari" style="--r:0.667"><img src="/photos/south-africa-safari.jpg" srcset="/photos/south-africa-safari-small.jpg 700w, /photos/south-africa-safari.jpg 1200w" sizes="(max-width: 600px) 100vw, 33vw" alt="Thatched deck over a lake in South Africa" width="1200" height="1800" loading="lazy"></a>
+        </div>
+        <div class="row n2">
+          <a class="photo" href="/photos/foden-golazo.jpg" data-cap="foden golazo" style="--r:0.750"><img src="/photos/foden-golazo.jpg" srcset="/photos/foden-golazo-small.jpg 700w, /photos/foden-golazo.jpg 1350w" sizes="(max-width: 600px) 100vw, 50vw" alt="Phil Foden on the pitch at a full Etihad Stadium" width="1350" height="1800" loading="lazy"></a>
+          <a class="photo" href="/photos/point-lobos.jpg" data-cap="point lobos" style="--r:0.666"><img src="/photos/point-lobos.jpg" srcset="/photos/point-lobos-small.jpg 700w, /photos/point-lobos.jpg 1198w" sizes="(max-width: 600px) 100vw, 50vw" alt="Waves breaking against the cliffs at Point Lobos" width="1198" height="1800" loading="lazy"></a>
+        </div>
+        <div class="row n3">
+          <a class="photo" href="/photos/spikeball.jpg" data-cap="spikeball" style="--r:1.503"><img src="/photos/spikeball.jpg" srcset="/photos/spikeball-small.jpg 900w, /photos/spikeball.jpg 1800w" sizes="(max-width: 600px) 100vw, 33vw" alt="Friends playing spikeball on the beach, in silhouette" width="1800" height="1198" loading="lazy"></a>
+          <a class="photo" href="/photos/fleet-week.jpg" data-cap="fleet week" style="--r:1.503"><img src="/photos/fleet-week.jpg" srcset="/photos/fleet-week-small.jpg 900w, /photos/fleet-week.jpg 1800w" sizes="(max-width: 600px) 100vw, 33vw" alt="Planes trailing smoke over the San Francisco rooftops during Fleet Week" width="1800" height="1198" loading="lazy"></a>
+          <a class="photo" href="/photos/monterey.jpg" data-cap="monterey" style="--r:1.503"><img src="/photos/monterey.jpg" srcset="/photos/monterey-small.jpg 900w, /photos/monterey.jpg 1800w" sizes="(max-width: 600px) 100vw, 33vw" alt="Waves over the rocks at dusk in Monterey" width="1800" height="1198" loading="lazy"></a>
+        </div>
+      </div>
     </section>
   </main>
+  <!-- Opens photos on this page: arrow keys, swipe, Esc or a click to close. -->
+  <script>(() => {
+    const links = [...document.querySelectorAll('.photos .photo')]
+    if (!links.length) return
+    const box = document.createElement('dialog')
+    box.className = 'viewer'
+    box.setAttribute('aria-label', 'Photo viewer')
+    box.innerHTML = '<div class="big"><img alt=""></div><div class="under"><button class="prev" aria-label="Previous photo">\u2190</button><span class="cap" aria-live="polite"></span><button class="next" aria-label="Next photo">\u2192</button><button class="close">Close</button></div>'
+    document.body.append(box)
+    const img = box.querySelector('img'), cap = box.querySelector('.cap')
+    let at = 0
+    const show = (i) => {
+      at = (i + links.length) % links.length
+      img.src = links[at].href
+      img.alt = links[at].querySelector('img').alt
+      cap.textContent = [links[at].dataset.cap, (at + 1) + '\u00a0/\u00a0' + links.length].filter(Boolean).join(' \u00b7 ')
+      new Image().src = links[(at + 1) % links.length].href
+    }
+    links.forEach((a, i) => a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return
+      e.preventDefault()
+      show(i)
+      box.showModal()
+    }))
+    box.querySelector('.prev').onclick = () => show(at - 1)
+    box.querySelector('.next').onclick = () => show(at + 1)
+    box.querySelector('.close').onclick = () => box.close()
+    let x = null, swiped = false
+    box.querySelector('.big').onclick = () => swiped ? (swiped = false) : box.close()
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') show(at + 1)
+      if (e.key === 'ArrowLeft') show(at - 1)
+    })
+    box.addEventListener('touchstart', (e) => { x = e.touches[0].clientX; swiped = false }, { passive: true })
+    box.addEventListener('touchend', (e) => {
+      const d = e.changedTouches[0].clientX - x
+      if (Math.abs(d) > 45) { swiped = true; show(at + (d < 0 ? 1 : -1)) }
+    })
+  })()</script>
 </body>
 </html>
