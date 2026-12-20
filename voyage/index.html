@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Semester at Sea · Olli Mulchandani</title>
+  <meta name="description" content="A short scrapbook of Semester at Sea’s Fall 2025 voyage: 106 days and 11 countries aboard the MV World Odyssey, from the Netherlands to Thailand.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Caveat:wght@500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="voyage.css">
+</head>
+<body>
+  <nav id="tabs" aria-label="Countries"></nav>
+  <main id="book" class="book" aria-live="polite"></main>
+  <footer class="bar">
+    <button id="prev" aria-label="Previous pages">← Back</button>
+    <span><button id="play" title="Turn the pages automatically (P)">Play</button><span id="count"></span></span>
+    <button id="next" aria-label="Next pages">Turn →</button>
+  </footer>
+  <div id="lightbox" hidden role="dialog" aria-label="Photograph">
+    <button class="close">Close</button>
+    <button class="bprev" aria-label="Previous">‹</button>
+    <div class="stage"></div>
+    <button class="bnext" aria-label="Next">›</button>
+    <p class="meta"></p>
+  </div>
+  <script src="voyage.js"></script>
+</body>
+</html>

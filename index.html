@@ -1,15 +1,50 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>Olli Mulchandani</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta http-equiv="refresh" content="0; url=/sas/" />
-    <link rel="canonical" href="/sas/" />
-    <script>location.replace('/sas/')</script>
-    <style>body { margin: 0; height: 100vh; display: grid; place-items: center; background: #f3eee3; color: #1d1b18; font: 16px Georgia, serif; } a { color: #0f7c8a; }</style>
-  </head>
-  <body>
-    <p>This site is being rebuilt. In the meantime: <a href="/sas/">Semester at Sea</a>.</p>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olli Mulchandani · Software Engineer in San Francisco</title>
+  <meta name="description" content="Olli Mulchandani is a software engineer at Salesforce in San Francisco, a UVA CS '26 grad, and a student in Georgia Tech's online MS in CS.">
+  <link rel="canonical" href="https://olli.mulchandani.com/">
+  <meta name="color-scheme" content="light dark">
+  <!-- Same faces and colours as /sas/: cream paper by day, its navy sea pages by night. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+  <style>
+    :root { --paper: #f5efe2; --ink: #24201b; --soft: #6a6052; --rule: #d6cab3; --accent: #b8452e; }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #0c2740; --ink: #e8f0ee; --soft: #a9bcc4; --rule: #2a4a66; --accent: #5cc0c4; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.25rem/1.5 'Newsreader', Georgia, serif; }
+    main { max-width: 38rem; margin: 0 auto; padding: clamp(3rem, 14vh, 8rem) 1.5rem 4rem; }
+    h1 { font-size: clamp(2.5rem, 10vw, 4rem); font-weight: 500; letter-spacing: -0.02em; line-height: 1; margin: 0 0 1.25rem; }
+    p { margin: 0; }
+    a { color: inherit; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+    a:hover { color: var(--accent); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    .links { display: flex; flex-wrap: wrap; gap: 0 1.5rem; list-style: none; margin: 1rem 0 0; padding: 0; }
+    .links a { display: inline-block; padding: 0.5rem 0; }
+    section { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+    h2 { font: 600 1rem 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
+    h3 { font-size: 1.6rem; font-weight: 500; line-height: 1.2; margin: 0 0 0.4rem; }
+    section p { color: var(--soft); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Olli Mulchandani</h1>
+    <p>Software engineer at Salesforce in San Francisco. UVA CS '26, currently pursuing Georgia Tech's online MS in CS</p>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/oliver-mulchandani">LinkedIn</a></li>
+      <li><a href="mailto:oliver@mulchandani.com">oliver@mulchandani.com</a></li>
+    </ul>
+    <section aria-labelledby="projects">
+      <h2 id="projects">Projects</h2>
+      <h3><a href="/voyage/">Semester at Sea</a></h3>
+      <p>A digital scrapbook you can page through, following my fall 2025 voyage from Amsterdam to Bangkok: 11 countries and 63 days at sea aboard the MV World Odyssey.</p>
+    </section>
+  </main>
+</body>
 </html>
