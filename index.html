@@ -30,6 +30,10 @@
     h2 { font: 600 1rem 'Barlow Condensed', 'Arial Narrow', sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
     h3 { font-size: 1.6rem; font-weight: 500; line-height: 1.2; margin: 0 0 0.4rem; }
     section p { color: var(--soft); }
+    section p + h3 { margin-top: 2rem; }
+    .photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; list-style: none; margin: 0; padding: 0; }
+    .photos a, .photos img { display: block; width: 100%; height: auto; }
+    @media (max-width: 480px) { .photos { grid-template-columns: repeat(2, 1fr); } .photos li:first-child { grid-column: 1 / -1; } }
   </style>
 </head>
 <body>
@@ -44,6 +48,22 @@
       <h2 id="projects">Projects</h2>
       <h3><a href="/voyage/">Semester at Sea</a></h3>
       <p>A digital scrapbook you can page through, following my fall 2025 voyage from Amsterdam to Bangkok: 11 countries and 63 days at sea aboard the MV World Odyssey.</p>
+      <h3><a href="https://mucci.live">Mucci.live: AI setup for a small business</a></h3>
+      <p>My brother runs a wedding DJ and AV business, and I'm setting him up with AI tools. He can record ideas by voice between gigs, and he has an assistant that works with his email and calendar. Next I'm connecting his booking system to Claude.</p>
+    </section>
+    <section aria-labelledby="photography">
+      <h2 id="photography">Photography</h2>
+      <ul class="photos">
+        <li><a href="/photos/golden-gate-clear.jpg"><img src="/photos/golden-gate-clear-small.jpg" alt="Golden Gate Bridge and the Palace of Fine Arts on a clear day" width="720" height="480" loading="lazy"></a></li>
+        <li><a href="/photos/golden-gate-fog.jpg"><img src="/photos/golden-gate-fog-small.jpg" alt="Golden Gate Bridge rising out of low fog" width="720" height="480" loading="lazy"></a></li>
+        <li><a href="/photos/sunset-at-sea.jpg"><img src="/photos/sunset-at-sea-small.jpg" alt="Sunset over the sea with hills on the horizon" width="720" height="480" loading="lazy"></a></li>
+        <li><a href="/photos/dunes.jpg"><img src="/photos/dunes-small.jpg" alt="Desert dunes in Morocco" width="720" height="480" loading="lazy"></a></li>
+        <li><a href="/photos/camels.jpg"><img src="/photos/camels-small.jpg" alt="Camel train in silhouette at dusk, Morocco" width="720" height="480" loading="lazy"></a></li>
+        <li><a href="/photos/sunrise-from-ship.jpg"><img src="/photos/sunrise-from-ship-small.jpg" alt="Sunrise over a calm sea, seen from the ship" width="720" height="480" loading="lazy"></a></li>
+        <li><a href="/photos/alpine-lake.jpg"><img src="/photos/alpine-lake-small.jpg" alt="Lake below snow-capped mountains" width="720" height="480" loading="lazy"></a></li>
+        <li><a href="/photos/rock-pillars.jpg"><img src="/photos/rock-pillars-small.jpg" alt="Stone pillars rising out of misty forest" width="720" height="480" loading="lazy"></a></li>
+        <li><a href="/photos/bison.jpg"><img src="/photos/bison-small.jpg" alt="A lone bison on open grassland" width="720" height="480" loading="lazy"></a></li>
+      </ul>
     </section>
   </main>
 </body>
